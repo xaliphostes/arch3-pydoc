@@ -1,0 +1,133 @@
+.. _example-superposition:
+
+Superposition for Stress Inversion
+===================================
+
+This example demonstrates the **superposition principle** for stress inversion.
+Multiple linearly independent BEM simulations are run, each with a unit
+component of the stress tensor. The results can later be combined to recover
+the actual stress state from observed data (e.g., GPS, InSAR).
+
+.. image:: ../media/fig2.png
+   :width: 500px
+   :align: center
+
+Concept
+-------
+
+For a linear elastic BEM system, the solution is linear with respect to the
+applied loads. By running ``N`` simulations with unit loads:
+
+.. math::
+
+    \mathbf{u}_i = \mathbf{G} \cdot \mathbf{e}_i
+
+where :math:`\mathbf{e}_i` is the i-th unit vector, we build a Green's function
+matrix :math:`\mathbf{G}`. Any actual displacement field can then be expressed as:
+
+.. math::
+
+    \mathbf{u} = \sum_i \alpha_i \cdot \mathbf{u}_i
+
+where :math:`\alpha_i` are the stress magnitudes to invert for.
+
+Usage
+-----
+
+The script is driven by a JSON configuration file:
+
+.. code-block:: bash
+
+    python superposition.py modelConfig.json
+
+JSON configuration
+------------------
+
+.. code-block:: json
+
+    {
+        "model": {
+            "poisson": 0.25,
+            "young": 20e9,
+            "rockDensity": 2200,
+            "halfSpace": true,
+            "gravity": true
+        },
+        "solver": {
+            "name": "parallel",
+            "core": 4,
+            "eps": 1e-9,
+            "maxIter": 200
+        },
+        "cavities": {
+            "path": "./data/",
+            "filename": ["chamber.ts"],
+            "out": {
+                "path": "./results/",
+                "filename": ["chamber_result.npz"],
+                "burgers": { "name": "B" }
+            }
+        },
+        "faults": {
+            "path": "./data/",
+            "filename": ["fault.ts"],
+            "bcType": {
+                "dip": "free",
+                "strike": "free",
+                "normal": "fixed"
+            },
+            "out": {
+                "path": "./results/",
+                "filename": ["fault_result.npz"],
+                "burgers": { "name": "B" }
+            }
+        },
+        "grids": {
+            "path": "./data/",
+            "filename": ["grid.ts"],
+            "out": {
+                "path": "./results/",
+                "filename": ["grid_result.npz"],
+                "displ":  { "active": true,  "name": "U" },
+                "strain": { "active": false, "name": "E" },
+                "stress": { "active": true,  "name": "S" }
+            }
+        },
+        "temperature": {
+            "active": true,
+            "thermalExpansion": 8e-6,
+            "referenceTemperature": 0.0,
+            "invertForConstant": true,
+            "invertForGradient": true
+        }
+    }
+
+Simulation layout
+-----------------
+
+The script automatically determines how many simulations are needed:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Alpha index
+     - Physical meaning
+   * - 0
+     - Sxx (horizontal stress)
+   * - 1
+     - Sxy (shear stress)
+   * - 2
+     - Syy (horizontal stress)
+   * - 3
+     - Szz (vertical stress, if needed)
+   * - 4
+     - rho*g (magma density, if cavities)
+   * - 5+
+     - pe (excess pressure per cavity)
+   * - N-2
+     - T_constant (uniform temperature offset)
+   * - N-1
+     - T_gradient (temperature gradient dT/dz)
+
+Results are saved as ``.npz`` files containing the Burger's vectors and
+grid field values for each simulation, ready for linear inversion.

@@ -1,0 +1,134 @@
+.. _solvers:
+
+Solvers
+=======
+
+Arch provides several solvers for the BEM linear system. The BEM formulation
+produces a dense system ``A x = b`` where ``A`` is the influence coefficient
+matrix, ``x`` are the unknown Burger's vectors (or tractions), and ``b``
+contains the prescribed boundary conditions.
+
+.. image:: ../media/fig1.png
+   :width: 500px
+   :align: center
+
+All solvers share the following interface:
+
+.. py:method:: setEps(eps: float) -> None
+
+    Set the convergence tolerance.
+
+.. py:method:: setMaxIter(n: int) -> None
+
+    Set the maximum number of iterations.
+
+.. py:method:: run() -> bool
+
+    Execute the solver. Returns ``True`` on success.
+
+.. py:method:: onMessage(fct: MessageFunctor) -> None
+
+    Register a callback for informational messages.
+
+.. py:method:: onWarning(fct: WarningFunctor) -> None
+
+    Register a callback for warning messages.
+
+.. py:method:: onError(fct: ErrorFunctor) -> None
+
+    Register a callback for error messages.
+
+.. py:method:: onProgress(fct: ProgressFunctor) -> None
+
+    Register a callback for progress updates.
+
+.. py:method:: onEnd(fct: EndFunctor) -> None
+
+    Register a callback when solving is done.
+
+.. py:method:: stopRequested(fct: StopRequested) -> None
+
+    Register a callback to allow cancellation.
+
+----
+
+.. _seidelsolver:
+
+SeidelSolver
+------------
+
+.. py:class:: SeidelSolver(model: Model)
+
+    Gauss-Seidel iterative solver. This is the **recommended solver** for most
+    problems, especially those with multiple interacting surfaces or inequality
+    constraints (e.g. Coulomb friction).
+
+    The solver partitions the model into sub-systems (one per surface),
+    solves each block using LU decomposition, then iterates until convergence.
+
+    .. code-block:: python
+
+        import pyarch3
+
+        solver = pyarch3.SeidelSolver(model)
+        solver.setEps(1e-6)
+        solver.setMaxIter(200)
+        solver.onMessage(lambda msg: print("ARCH:", msg))
+        solver.onProgress(lambda p: print(f"Progress: {p*100:.1f}%"))
+        solver.run()
+
+----
+
+.. _parallelsolver:
+
+ParallelSolver
+--------------
+
+.. py:class:: ParallelSolver(model: Model)
+
+    Multi-threaded parallel solver for large models. Distributes the BEM
+    sub-systems across multiple CPU cores for faster solving.
+
+    .. py:method:: setNbCores(n: int) -> None
+
+        Set the number of CPU cores to use.
+
+        :param int n: Number of threads.
+
+    .. code-block:: python
+
+        import pyarch3
+
+        solver = pyarch3.ParallelSolver(model)
+        solver.setNbCores(8)
+        solver.setEps(1e-6)
+        solver.setMaxIter(500)
+        solver.onMessage(lambda msg: print("ARCH:", msg))
+        solver.run()
+
+    .. note::
+
+        Use ``ParallelSolver`` when working with large models (many triangles
+        or multiple surfaces). For small models, ``SeidelSolver`` is sufficient.
+
+----
+
+Solver Comparison
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 30 25 25
+
+   * - Solver
+     - Method
+     - Constraints
+     - Best for
+   * - ``SeidelSolver``
+     - Gauss-Seidel (iterative)
+     - Yes (Coulomb, TIC, DIC)
+     - Multiple surfaces, friction
+   * - ``ParallelSolver``
+     - Multi-threaded iterative
+     - Yes
+     - Large models, performance

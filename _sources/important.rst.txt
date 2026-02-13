@@ -1,0 +1,16 @@
+Important Notes
+===============
+
+- Inequality constraints (Coulomb, UserTic, UserDic) **only** work with iterative
+  solvers: ``SeidelSolver`` or ``ParallelSolver``.
+
+- In some cases, the iterative solvers may **diverge**:
+
+  1. When triangles intersect each other
+  2. When two adjacent triangles make a very small angle
+
+- **Convention**: Arch uses the **engineering convention** where compression is
+  **negative** (as opposed to the geologist convention used in Poly3D).
+
+- All arrays are **flat**: positions are ``[x,y,z, x,y,z, ...]``, stresses are
+  ``[xx,xy,xz,yy,yz,zz, ...]``.

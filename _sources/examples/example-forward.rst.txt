@@ -1,0 +1,126 @@
+.. _example-forward:
+
+Forward Modeling with Thermal Effects
+=====================================
+
+This example shows how to build a complete geomechanical model with a fault,
+a remote stress field, a geothermal gradient, and post-process the results.
+
+.. image:: ../media/figure3d.png
+   :width: 500px
+   :align: center
+
+Imports
+-------
+
+.. code-block:: python
+
+    import pyarch3
+
+    # Helpers for Gocad TS file I/O (optional)
+    from xali_tools.io.surface_loader import load_surface, save_surface, SurfaceData
+
+Model setup
+-----------
+
+.. code-block:: python
+
+    model = pyarch3.Model()
+
+    # Material: Poisson=0.25, Young=20 GPa, density=1 kg/m3
+    model.setMaterial(0.25, 20e9, 1)
+
+Fault surface
+-------------
+
+Load a triangulated fault surface and set boundary conditions:
+
+.. code-block:: python
+
+    tmp_surface = load_surface("fault.ts")
+    fault = pyarch3.Surface(model, tmp_surface.positions, tmp_surface.indices)
+
+    # Allow slip in dip and strike, no opening in normal direction
+    fault.setBcType("dip",    "free")
+    fault.setBcType("strike", "free")
+    fault.setBcType("normal", "fixed")
+
+Remote stress
+-------------
+
+Define a depth-dependent far-field stress using a function:
+
+.. code-block:: python
+
+    def remote(x, y, z):
+        Sv = 2000 * 10 * z   # vertical stress
+        return [0.7*Sv, 0, 0, 0.8*Sv, 0, Sv]
+
+    r = pyarch3.UserRemote(remote)
+    model.addRemote(r)
+
+Temperature field
+-----------------
+
+Apply a geothermal gradient:
+
+.. code-block:: python
+
+    def geothermal(x, y, z):
+        return 20.0 - 0.03 * z   # 30 C/km, z<0 at depth
+
+    temp_field = pyarch3.TemperatureField()
+    temp_field.setFunction(geothermal)
+    temp_field.setReferenceTemperature(20.0)
+    temp_field.setActive(True)
+
+    model.setTemperatureField(temp_field)
+    model.setThermalExpansion(8e-6)
+
+Solve
+-----
+
+.. code-block:: python
+
+    solver = pyarch3.SeidelSolver(model)
+    solver.setEps(1e-3)
+    solver.setMaxIter(10)
+    solver.run()
+
+Post-process
+------------
+
+Compute displacement, stress, and temperature at an observation grid:
+
+.. code-block:: python
+
+    postprocess = pyarch3.Postprocess(model)
+    grid = load_surface("grid.ts")
+
+    positions = grid.positions
+    temperatures = [
+        geothermal(positions[i], positions[i+1], positions[i+2])
+        for i in range(0, len(positions), 3)
+    ]
+
+    grid.set_property("T", temperatures, 1)
+    grid.set_property("U", postprocess.displ(grid.positions), 3)
+    grid.set_property("S", postprocess.stress(grid.positions), 6)
+    save_surface(grid, "grid_result.ts")
+
+Extract Burger's vectors on the fault:
+
+.. code-block:: python
+
+    tsurf = SurfaceData(
+        name       = 'fault',
+        positions  = tmp_surface.positions,
+        indices    = tmp_surface.indices,
+        properties = {
+            'burgers': postprocess.burgersFor(fault, local=True, atTriangles=False)
+        },
+        property_sizes = {
+            'burgers': 3
+        }
+    )
+    save_surface(tsurf, "fault_result.ts")

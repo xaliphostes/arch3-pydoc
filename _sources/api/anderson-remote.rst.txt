@@ -1,0 +1,9 @@
+.. _andersonianremote:
+
+AndersonianRemote (deprecated)
+==============================
+
+.. deprecated:: 1.0.0
+
+    ``AndersonianRemote`` has been renamed to :ref:`remotestress`.
+    Please use ``pyarch3.RemoteStress`` instead.

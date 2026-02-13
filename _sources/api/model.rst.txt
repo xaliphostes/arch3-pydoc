@@ -1,0 +1,79 @@
+.. _model:
+
+Model
+=====
+
+.. py:class:: Model
+
+    Central class that manages the entire BEM model: surfaces (discontinuities),
+    remote stress, material properties, temperature field, and convention filters.
+
+    .. py:method:: Model()
+
+        Create a new empty model.
+
+    .. py:method:: setHalfSpace(hs: bool) -> None
+
+        Set whether this model uses a half-space (free surface at z=0) or a whole-space
+        (infinite elastic medium).
+
+        :param bool hs: ``True`` for a half-space model, ``False`` for whole-space.
+
+    .. py:method:: halfSpace() -> bool
+
+        Returns whether the model is in half-space mode.
+
+    .. py:method:: nbDof() -> int
+
+        Returns the total number of degrees of freedom (unknowns) in the model.
+        This equals the sum of DOFs across all surfaces.
+
+    .. py:method:: bounds() -> list[float]
+
+        Returns the bounding box of the model as ``[xmin, ymin, zmin, xmax, ymax, zmax]``.
+
+    .. py:method:: addRemote(remote: BaseRemote) -> None
+
+        Add a remote (far-field) stress to the model.
+
+        :param BaseRemote remote: A :ref:`userremote` or :ref:`remotestress` instance.
+
+    .. py:method:: setMaterial(poisson: float, young: float, density: float, thermal_expansion: float = 8e-6) -> None
+
+        Set the homogeneous elastic material properties for the entire model.
+
+        :param float poisson: Poisson's ratio (typically 0.0 to 0.5).
+        :param float young: Young's modulus in Pa (e.g. ``20e9`` for 20 GPa).
+        :param float density: Rock density in kg/m^3.
+        :param float thermal_expansion: Linear thermal expansion coefficient (1/C). Default ``8e-6``.
+
+    .. py:method:: setThermalExpansion(alpha: float) -> None
+
+        Set the thermal expansion coefficient independently.
+
+        :param float alpha: Coefficient of thermal expansion (1/C).
+
+    .. py:method:: setTemperatureField(field: TemperatureField) -> None
+
+        Assign a temperature field to the model for thermo-elastic coupling.
+
+        :param TemperatureField field: A :ref:`temperaturefield` instance.
+
+    .. py:method:: setConventionFilter(name: str) -> None
+
+        Set the coordinate convention filter.
+
+        :param str name: ``"Okada"`` or ``"Poly3D"``.
+
+    Usage
+    -----
+
+    .. code-block:: python
+
+        import pyarch3
+
+        model = pyarch3.Model()
+        model.setHalfSpace(True)
+        model.setMaterial(0.25, 20e9, 2200)
+
+        print("DOFs:", model.nbDof())

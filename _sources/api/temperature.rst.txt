@@ -1,0 +1,79 @@
+.. _temperaturefield:
+
+TemperatureField
+================
+
+.. py:class:: TemperatureField
+
+    Defines a temperature field for thermo-elastic coupling. When active,
+    the temperature field induces thermal stresses/strains according to:
+
+    .. math::
+
+        \sigma_{thermal} = -\frac{\alpha E}{1 - 2\nu} \Delta T \cdot \mathbf{I}
+
+    where :math:`\alpha` is the thermal expansion coefficient,
+    :math:`\Delta T = T - T_{ref}`, and :math:`\mathbf{I}` is the identity tensor.
+
+    .. py:method:: TemperatureField()
+
+        Create a new (inactive) temperature field.
+
+    .. py:method:: setConstant(temperature: float) -> None
+
+        Set a spatially uniform temperature.
+
+        :param float temperature: Temperature in degrees.
+
+    .. py:method:: setFunction(fct: Callable) -> None
+
+        Set a spatially varying temperature field.
+
+        :param Callable fct: A function ``f(x, y, z) -> float`` returning
+            the temperature at any point.
+
+    .. py:method:: setReferenceTemperature(temp: float) -> None
+
+        Set the reference temperature at which thermal strain is zero.
+
+        :param float temp: Reference temperature in degrees.
+
+    .. py:method:: setActive(active: bool) -> None
+
+        Enable or disable the temperature field.
+
+    .. py:method:: isActive() -> bool
+
+        Returns whether the temperature field is active.
+
+    .. py:method:: getTemperature(position: Vector3) -> float
+
+        Get the temperature at a given position.
+
+    .. py:method:: getTemperatureGradient(position: Vector3) -> Vector3
+
+        Get the temperature gradient at a given position (computed numerically).
+
+    Usage
+    -----
+
+    .. code-block:: python
+
+        import pyarch3
+
+        # Geothermal gradient: 20C at surface, +30C/km with depth
+        def geothermal(x, y, z):
+            return 20.0 - 0.03 * z  # z < 0 at depth
+
+        temp_field = pyarch3.TemperatureField()
+        temp_field.setFunction(geothermal)
+        temp_field.setReferenceTemperature(20.0)
+        temp_field.setActive(True)
+
+        model.setTemperatureField(temp_field)
+        model.setThermalExpansion(8e-6)
+
+    .. note::
+
+        Remember to also call ``model.setThermalExpansion(alpha)`` to set the
+        thermal expansion coefficient of the material.

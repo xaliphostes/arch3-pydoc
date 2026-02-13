@@ -1,0 +1,138 @@
+.. _inequalities:
+
+Inequalities
+============
+
+Inequality constraints allow nonlinear behavior on discontinuity surfaces.
+They are applied iteratively: at each solver iteration, constraints are checked
+and enforced, modifying the traction or displacement until convergence.
+
+.. note::
+
+    Inequality constraints **only** work with the iterative solvers
+    (``SeidelSolver`` or ``ParallelSolver``).
+
+----
+
+.. _coulomb:
+
+Coulomb
+-------
+
+.. py:class:: Coulomb
+
+    Coulomb friction constraint. Limits the shear traction on a fault
+    according to:
+
+    .. math::
+
+        |\tau| \leq \mu \cdot \sigma_n + c
+
+    where :math:`\mu` is the friction coefficient, :math:`\sigma_n` is
+    the normal stress, and :math:`c` is the cohesion.
+
+    .. py:method:: Coulomb()
+
+        Create a Coulomb constraint with default values.
+
+    .. py:method:: setFriction(f: float) -> None
+
+        Set a uniform friction coefficient for all triangles.
+
+    .. py:method:: setFrictions(f: list[float]) -> None
+
+        Set per-triangle friction coefficients.
+
+    .. py:method:: setCohesion(c: float) -> None
+
+        Set a uniform cohesion value for all triangles.
+
+    .. py:method:: setCohesions(c: list[float]) -> None
+
+        Set per-triangle cohesion values.
+
+    .. py:method:: setStick(stick: bool) -> None
+
+        Enable stick-slip transitions. When ``True``, triangles that
+        do not reach the yield criterion remain locked.
+
+    .. py:method:: name() -> str
+
+        Returns the constraint name.
+
+    .. py:method:: info() -> str
+
+        Returns a description string.
+
+    .. code-block:: python
+
+        import pyarch3
+
+        coulomb = pyarch3.Coulomb()
+        coulomb.setFriction(0.6)
+        coulomb.setCohesion(1e6)   # 1 MPa cohesion
+        coulomb.setStick(True)
+
+        fault.addTic(coulomb)
+
+----
+
+UserTic
+-------
+
+.. py:class:: UserTic
+
+    A user-defined **Traction Inequality Constraint**. Allows you to
+    modify the traction vector at each triangle based on a custom function.
+
+    .. py:method:: UserTic()
+
+    .. py:method:: setFunction(fct: Callable) -> None
+
+        Set the constraint function. The function signature is:
+
+        ``f(position: tuple, traction: tuple) -> tuple``
+
+        where ``position`` is the triangle center ``(x, y, z)``
+        and ``traction`` is the current traction ``(tn, ts, td)``.
+        Return the modified traction.
+
+    .. py:method:: info() -> str
+
+    .. code-block:: python
+
+        import pyarch3
+
+        # Zero out the normal traction (no tension allowed)
+        tic = pyarch3.UserTic()
+        tic.setFunction(lambda pos, tract: [0, tract[1], tract[2]])
+        fault.addTic(tic)
+
+----
+
+UserDic
+-------
+
+.. py:class:: UserDic
+
+    A user-defined **Displacement Inequality Constraint**. Allows you to
+    modify the displacement vector at each triangle based on a custom function.
+
+    .. py:method:: UserDic()
+
+    .. py:method:: setFunction(fct: Callable) -> None
+
+        Set the constraint function. The function signature is:
+
+        ``f(position: tuple, displ: tuple) -> tuple``
+
+    .. py:method:: info() -> str
+
+    .. code-block:: python
+
+        import pyarch3
+
+        # Limit opening to max 1mm
+        dic = pyarch3.UserDic()
+        dic.setFunction(lambda pos, d: [min(d[0], 0.001), d[1], d[2]])
+        fault.addDic(dic)

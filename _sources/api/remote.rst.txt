@@ -1,0 +1,44 @@
+.. _userremote:
+
+UserRemote
+==========
+
+.. py:class:: UserRemote(fct, is_stress=True)
+
+    A user-defined remote stress (or strain) field, specified via a Python function.
+    The function receives a point ``(x, y, z)`` and must return the 6 independent
+    components of the stress (or strain) tensor.
+
+    :param Callable fct: A function ``f(x, y, z) -> (Sxx, Sxy, Sxz, Syy, Syz, Szz)``.
+    :param bool is_stress: If ``True`` (default), the function returns stress components.
+        If ``False``, it returns strain components.
+
+    .. note::
+
+        The tensor is symmetric, so only 6 components are needed:
+        ``[xx, xy, xz, yy, yz, zz]``.
+
+    Usage
+    -----
+
+    Lithostatic-like stress that increases with depth:
+
+    .. code-block:: python
+
+        import pyarch3
+
+        def remote_stress(x, y, z):
+            Sv = 2200 * 9.81 * abs(z)  # vertical stress
+            return [0.7 * Sv, 0, 0, 0.8 * Sv, 0, Sv]
+
+        remote = pyarch3.UserRemote(remote_stress)
+        model.addRemote(remote)
+
+    Using a lambda:
+
+    .. code-block:: python
+
+        remote = pyarch3.UserRemote(
+            lambda x, y, z: [0, 0, 0, 0, 0, 1000 * abs(z)]
+        )
+        model.addRemote(remote)

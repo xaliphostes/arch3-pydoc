@@ -1,0 +1,448 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superposition for Stress Inversion &mdash; PyArch3 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="../references.html" />
+    <link rel="prev" title="Forward Modeling with Thermal Effects" href="example-forward.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PyArch3
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#key-features">Key features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#quick-start">Quick start</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../convention.html">Convention</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#okada-vs-poly3d">Okada vs Poly3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#engineer-vs-geologist">Engineer vs geologist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#local-vs-global">Local vs global</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../terminology.html">Terminology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../important.html">Important Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/types.html">Types in Arch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#coordinate">Coordinate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#indices">Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#stresstensor-as-a-flat-array">StressTensor (as a flat array)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#coordinatefunctor">CoordinateFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#stressfunctor">StressFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#vector">Vector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#progressfunctor">ProgressFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#messagefunctor">MessageFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#warningfunctor">WarningFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#errorfunctor">ErrorFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#endfunctor">EndFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#stoprequested">StopRequested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/types.html#contraintfunctor">ContraintFunctor</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/model.html">Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/model.html#Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.Model"><code class="docutils literal notranslate"><span class="pre">Model.Model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.setHalfSpace"><code class="docutils literal notranslate"><span class="pre">Model.setHalfSpace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.halfSpace"><code class="docutils literal notranslate"><span class="pre">Model.halfSpace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.nbDof"><code class="docutils literal notranslate"><span class="pre">Model.nbDof()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.bounds"><code class="docutils literal notranslate"><span class="pre">Model.bounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.addRemote"><code class="docutils literal notranslate"><span class="pre">Model.addRemote()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.setMaterial"><code class="docutils literal notranslate"><span class="pre">Model.setMaterial()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.setThermalExpansion"><code class="docutils literal notranslate"><span class="pre">Model.setThermalExpansion()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.setTemperatureField"><code class="docutils literal notranslate"><span class="pre">Model.setTemperatureField()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/model.html#Model.setConventionFilter"><code class="docutils literal notranslate"><span class="pre">Model.setConventionFilter()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/surface.html">Surface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/surface.html#Surface"><code class="docutils literal notranslate"><span class="pre">Surface</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.Surface"><code class="docutils literal notranslate"><span class="pre">Surface.Surface()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.positions"><code class="docutils literal notranslate"><span class="pre">Surface.positions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.indices"><code class="docutils literal notranslate"><span class="pre">Surface.indices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.nbTriangles"><code class="docutils literal notranslate"><span class="pre">Surface.nbTriangles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.nbVertices"><code class="docutils literal notranslate"><span class="pre">Surface.nbVertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.setBcType"><code class="docutils literal notranslate"><span class="pre">Surface.setBcType()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.setBcValue"><code class="docutils literal notranslate"><span class="pre">Surface.setBcValue()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.setBcValues"><code class="docutils literal notranslate"><span class="pre">Surface.setBcValues()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.addTic"><code class="docutils literal notranslate"><span class="pre">Surface.addTic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.addDic"><code class="docutils literal notranslate"><span class="pre">Surface.addDic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.displ"><code class="docutils literal notranslate"><span class="pre">Surface.displ()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.displPlus"><code class="docutils literal notranslate"><span class="pre">Surface.displPlus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/surface.html#Surface.displMinus"><code class="docutils literal notranslate"><span class="pre">Surface.displMinus()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/remote.html">UserRemote</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/remote.html#UserRemote"><code class="docutils literal notranslate"><span class="pre">UserRemote</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/remote-stress.html">RemoteStress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/remote-stress.html#RemoteStress"><code class="docutils literal notranslate"><span class="pre">RemoteStress</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.RemoteStress"><code class="docutils literal notranslate"><span class="pre">RemoteStress.RemoteStress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.seth"><code class="docutils literal notranslate"><span class="pre">RemoteStress.seth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.setH"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setH()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.setv"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.setTheta"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setTheta()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/remote-stress.html#RemoteStress.traction"><code class="docutils literal notranslate"><span class="pre">RemoteStress.traction()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/solvers.html">Solvers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#setEps"><code class="docutils literal notranslate"><span class="pre">setEps()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#setMaxIter"><code class="docutils literal notranslate"><span class="pre">setMaxIter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#onMessage"><code class="docutils literal notranslate"><span class="pre">onMessage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#onWarning"><code class="docutils literal notranslate"><span class="pre">onWarning()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#onError"><code class="docutils literal notranslate"><span class="pre">onError()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#onProgress"><code class="docutils literal notranslate"><span class="pre">onProgress()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#onEnd"><code class="docutils literal notranslate"><span class="pre">onEnd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#stopRequested"><code class="docutils literal notranslate"><span class="pre">stopRequested()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#seidelsolver">SeidelSolver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/solvers.html#SeidelSolver"><code class="docutils literal notranslate"><span class="pre">SeidelSolver</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#parallelsolver">ParallelSolver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/solvers.html#ParallelSolver"><code class="docutils literal notranslate"><span class="pre">ParallelSolver</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/solvers.html#solver-comparison">Solver Comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/postprocess.html">Postprocess</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/postprocess.html#Postprocess"><code class="docutils literal notranslate"><span class="pre">Postprocess</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.Postprocess"><code class="docutils literal notranslate"><span class="pre">Postprocess.Postprocess()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.setNbCores"><code class="docutils literal notranslate"><span class="pre">Postprocess.setNbCores()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.setDelta"><code class="docutils literal notranslate"><span class="pre">Postprocess.setDelta()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.displAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.displAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.strainAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.strainAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.stressAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.stressAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.displ"><code class="docutils literal notranslate"><span class="pre">Postprocess.displ()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.strain"><code class="docutils literal notranslate"><span class="pre">Postprocess.strain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.stress"><code class="docutils literal notranslate"><span class="pre">Postprocess.stress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.burgers"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.burgersFor"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersFor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.burgersPlus"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersPlus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.burgersMinus"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersMinus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.residualTractions"><code class="docutils literal notranslate"><span class="pre">Postprocess.residualTractions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.onMessage"><code class="docutils literal notranslate"><span class="pre">Postprocess.onMessage()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.onWarning"><code class="docutils literal notranslate"><span class="pre">Postprocess.onWarning()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.onError"><code class="docutils literal notranslate"><span class="pre">Postprocess.onError()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.onProgress"><code class="docutils literal notranslate"><span class="pre">Postprocess.onProgress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.onEnd"><code class="docutils literal notranslate"><span class="pre">Postprocess.onEnd()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/postprocess.html#Postprocess.stopRequested"><code class="docutils literal notranslate"><span class="pre">Postprocess.stopRequested()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/inequalities.html">Inequalities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/inequalities.html#coulomb">Coulomb</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/inequalities.html#Coulomb"><code class="docutils literal notranslate"><span class="pre">Coulomb</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/inequalities.html#usertic">UserTic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/inequalities.html#UserTic"><code class="docutils literal notranslate"><span class="pre">UserTic</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/inequalities.html#userdic">UserDic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/inequalities.html#UserDic"><code class="docutils literal notranslate"><span class="pre">UserDic</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/temperature.html">TemperatureField</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/temperature.html#TemperatureField"><code class="docutils literal notranslate"><span class="pre">TemperatureField</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.TemperatureField"><code class="docutils literal notranslate"><span class="pre">TemperatureField.TemperatureField()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.setConstant"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setConstant()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.setFunction"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setFunction()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.setReferenceTemperature"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setReferenceTemperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.setActive"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setActive()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.isActive"><code class="docutils literal notranslate"><span class="pre">TemperatureField.isActive()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.getTemperature"><code class="docutils literal notranslate"><span class="pre">TemperatureField.getTemperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/temperature.html#TemperatureField.getTemperatureGradient"><code class="docutils literal notranslate"><span class="pre">TemperatureField.getTemperatureGradient()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/burger_filter.html">BurgerFilter</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter"><code class="docutils literal notranslate"><span class="pre">BurgerFilter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter.setAxisOrder"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setAxisOrder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter.setAxisRevert"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setAxisRevert()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter.apply"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter.setupOkada"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setupOkada()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/burger_filter.html#BurgerFilter.setupPoly3D"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setupPoly3D()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/interpolation.html">Interpolation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/interpolation.html#Interpolation"><code class="docutils literal notranslate"><span class="pre">Interpolation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/interpolation.html#Interpolation.Interpolation"><code class="docutils literal notranslate"><span class="pre">Interpolation.Interpolation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/interpolation.html#Interpolation.fromVerticesToTriangles"><code class="docutils literal notranslate"><span class="pre">Interpolation.fromVerticesToTriangles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/interpolation.html#Interpolation.fromTrianglesToVertices"><code class="docutils literal notranslate"><span class="pre">Interpolation.fromTrianglesToVertices()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/forward.html">Forward (deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/anderson-remote.html">AndersonianRemote (deprecated)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="example-forward.html">Forward Modeling with Thermal Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#imports">Imports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#model-setup">Model setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#fault-surface">Fault surface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#remote-stress">Remote stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#temperature-field">Temperature field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#solve">Solve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example-forward.html#post-process">Post-process</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Superposition for Stress Inversion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#concept">Concept</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#json-configuration">JSON configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-layout">Simulation layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PyArch3</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Examples</a></li>
+      <li class="breadcrumb-item active">Superposition for Stress Inversion</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples/example-superposition.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="superposition-for-stress-inversion">
+<span id="example-superposition"></span><h1>Superposition for Stress Inversion<a class="headerlink" href="#superposition-for-stress-inversion" title="Link to this heading"></a></h1>
+<p>This example demonstrates the <strong>superposition principle</strong> for stress inversion.
+Multiple linearly independent BEM simulations are run, each with a unit
+component of the stress tensor. The results can later be combined to recover
+the actual stress state from observed data (e.g., GPS, InSAR).</p>
+<a class="reference internal image-reference" href="../_images/fig2.png"><img alt="../_images/fig2.png" class="align-center" src="../_images/fig2.png" style="width: 500px;" />
+</a>
+<section id="concept">
+<h2>Concept<a class="headerlink" href="#concept" title="Link to this heading"></a></h2>
+<p>For a linear elastic BEM system, the solution is linear with respect to the
+applied loads. By running <code class="docutils literal notranslate"><span class="pre">N</span></code> simulations with unit loads:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u}_i = \mathbf{G} \cdot \mathbf{e}_i\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{e}_i\)</span> is the i-th unit vector, we build a Green’s function
+matrix <span class="math notranslate nohighlight">\(\mathbf{G}\)</span>. Any actual displacement field can then be expressed as:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u} = \sum_i \alpha_i \cdot \mathbf{u}_i\]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha_i\)</span> are the stress magnitudes to invert for.</p>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p>The script is driven by a JSON configuration file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>superposition.py<span class="w"> </span>modelConfig.json
+</pre></div>
+</div>
+</section>
+<section id="json-configuration">
+<h2>JSON configuration<a class="headerlink" href="#json-configuration" title="Link to this heading"></a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;poisson&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;young&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">20e9</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;rockDensity&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2200</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;halfSpace&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;gravity&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;solver&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;parallel&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;core&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;eps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;maxIter&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;cavities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./data/&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;chamber.ts&quot;</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;out&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./results/&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;chamber_result.npz&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;burgers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;faults&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./data/&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;fault.ts&quot;</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;bcType&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;dip&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;free&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;strike&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;free&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;normal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fixed&quot;</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;out&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./results/&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;fault_result.npz&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;burgers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;grids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./data/&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;grid.ts&quot;</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;out&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./results/&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;grid_result.npz&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;displ&quot;</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;U&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;strain&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;E&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;stress&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;S&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;temperature&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;thermalExpansion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">8e-6</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;referenceTemperature&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;invertForConstant&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;invertForGradient&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="simulation-layout">
+<h2>Simulation layout<a class="headerlink" href="#simulation-layout" title="Link to this heading"></a></h2>
+<p>The script automatically determines how many simulations are needed:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Alpha index</p></th>
+<th class="head"><p>Physical meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Sxx (horizontal stress)</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Sxy (shear stress)</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Syy (horizontal stress)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Szz (vertical stress, if needed)</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>rho*g (magma density, if cavities)</p></td>
+</tr>
+<tr class="row-odd"><td><p>5+</p></td>
+<td><p>pe (excess pressure per cavity)</p></td>
+</tr>
+<tr class="row-even"><td><p>N-2</p></td>
+<td><p>T_constant (uniform temperature offset)</p></td>
+</tr>
+<tr class="row-odd"><td><p>N-1</p></td>
+<td><p>T_gradient (temperature gradient dT/dz)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Results are saved as <code class="docutils literal notranslate"><span class="pre">.npz</span></code> files containing the Burger’s vectors and
+grid field values for each simulation, ready for linear inversion.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="example-forward.html" class="btn btn-neutral float-left" title="Forward Modeling with Thermal Effects" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024-2026, fmaerten.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

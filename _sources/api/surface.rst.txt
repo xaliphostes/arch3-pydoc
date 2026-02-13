@@ -1,0 +1,126 @@
+.. _surface:
+
+Surface
+=======
+
+.. py:class:: Surface
+
+    A triangulated discontinuity surface representing a fault, fracture, or cavity.
+    This is the core BEM element: each triangle carries boundary conditions and,
+    after solving, a Burger's vector (displacement discontinuity).
+
+    .. py:method:: Surface(model: Model, positions: list[float], indices: list[int])
+
+        Create a new surface and automatically add it to the model.
+
+        :param Model model: The parent model.
+        :param list[float] positions: Vertex coordinates as a flat array ``[x,y,z, x,y,z, ...]``.
+        :param list[int] indices: Triangle vertex indices as a flat array ``[i,j,k, i,j,k, ...]``.
+
+        .. code-block:: python
+
+            vertices  = [0,0,0,  1,0,0,  0,1,-1,  1,1,-1]
+            triangles = [0,1,2,  1,3,2]
+            fault = pyarch3.Surface(model, vertices, triangles)
+
+    Geometry
+    --------
+
+    .. py:method:: positions() -> list[float]
+
+        Get vertex coordinates as a flat array.
+
+    .. py:method:: indices() -> list[int]
+
+        Get triangle indices as a flat array.
+
+    .. py:method:: nbTriangles() -> int
+
+        Number of triangles in this surface.
+
+    .. py:method:: nbVertices() -> int
+
+        Number of vertices in this surface.
+
+    Boundary Conditions
+    -------------------
+
+    .. py:method:: setBcType(axis: str, typeBc: str) -> None
+
+        Set the boundary condition **type** for a given axis on all triangles.
+
+        :param str axis: ``"normal"``, ``"strike"``, or ``"dip"``.
+        :param str typeBc: BC type. Use ``"free"`` (traction BC, slip is unknown)
+            or ``"fixed"`` (displacement BC, traction is unknown).
+
+        .. code-block:: python
+
+            fault.setBcType("dip",    "free")   # allow dip-slip
+            fault.setBcType("strike", "free")   # allow strike-slip
+            fault.setBcType("normal", "fixed")  # no opening
+
+    .. py:method:: setBcValue(axis: str, fct: Callable) -> None
+
+        Set the boundary condition **value** using a function ``f(x, y, z) -> float``.
+
+        :param str axis: ``"normal"``, ``"strike"``, or ``"dip"``.
+        :param Callable fct: A function taking ``(x, y, z)`` and returning a float.
+
+        .. code-block:: python
+
+            # Depth-dependent normal traction
+            fault.setBcValue("normal", lambda x, y, z: -2200 * 9.81 * abs(z))
+
+    .. py:method:: setBcValues(axis: str, values: list[float]) -> bool
+
+        Set per-triangle BC values from an array.
+
+        :param str axis: ``"normal"``, ``"strike"``, or ``"dip"``.
+        :param list[float] values: One value per triangle.
+
+    Constraints
+    -----------
+
+    .. py:method:: addTic(tic: Tic) -> None
+
+        Add a traction inequality constraint (e.g. :ref:`coulomb`).
+
+    .. py:method:: addDic(dic: Dic) -> None
+
+        Add a displacement inequality constraint.
+
+    Results (after solving)
+    -----------------------
+
+    .. py:method:: displ(local: bool = True, atTriangles: bool = True) -> list[float]
+
+        Get the Burger's vectors (displacement discontinuities) as a flat array.
+
+        :param bool local: If ``True``, return in triangle local coordinates (normal, strike, dip).
+        :param bool atTriangles: If ``True``, values at triangle centers; if ``False``, interpolated to vertices.
+
+    .. py:method:: displPlus(local: bool = True, atTriangles: bool = True, delta: float = 1e-7) -> list[float]
+
+        Displacement on the **positive** side of the surface (offset by ``delta`` along the normal).
+
+    .. py:method:: displMinus(local: bool = True, atTriangles: bool = True, delta: float = 1e-7) -> list[float]
+
+        Displacement on the **negative** side of the surface.
+
+    Usage
+    -----
+
+    .. code-block:: python
+
+        import pyarch3
+
+        model = pyarch3.Model()
+        model.setMaterial(0.25, 20e9, 2200)
+
+        fault = pyarch3.Surface(model,
+            [0,0,0,  1,0,0,  0,1,-1],
+            [0,1,2])
+
+        fault.setBcType("dip",    "free")
+        fault.setBcType("strike", "free")
+        fault.setBcType("normal", "fixed")

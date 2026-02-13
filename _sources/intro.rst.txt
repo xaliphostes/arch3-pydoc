@@ -1,0 +1,79 @@
+.. _intro:
+
+.. _Poly3D: https://en.wikipedia.org/wiki/David_D._Pollard
+.. _iBem3D: https://www.sciencedirect.com/science/article/pii/S0098300414001496
+.. _boundary element: https://en.wikipedia.org/wiki/Boundary_element_method
+
+Introduction
+============
+
+This is the official documentation of **PyArch3**, the Python binding for the
+Arch `boundary element`_ method (BEM) library.
+
+**Arch** is a displacement discontinuity method (DDM) for modeling faults,
+fractures, and cavities in an elastic medium. It is the successor of
+`Poly3D`_ (Stanford) and `iBem3D`_.
+
+.. image:: media/arche.jpg
+   :width: 600px
+   :align: center
+
+Key features
+------------
+
+- **3D triangular dislocation elements** based on angular dislocations
+- **Half-space and whole-space** elastic solutions
+- **Multiple solvers**: Gauss-Seidel, parallel multi-core
+- **Inequality constraints**: Coulomb friction, stick-slip, custom TIC/DIC
+- **Thermo-elastic coupling**: temperature fields with thermal expansion
+- **Post-processing**: displacement, strain, and stress at arbitrary points
+- **Python binding**: full API accessible from Python via ``pyarch3``
+
+.. image:: media/example2.jpg
+   :width: 600px
+   :align: center
+
+Installation
+------------
+
+.. code-block:: bash
+
+    pip install pyarch3
+
+Quick start
+-----------
+
+.. code-block:: python
+
+    import pyarch3
+
+    # Create model
+    model = pyarch3.Model()
+    model.setMaterial(0.25, 20e9, 2200)
+
+    # Create a fault surface
+    fault = pyarch3.Surface(model,
+        [0,0,0, 1000,0,0, 500,500,-1000],  # vertices
+        [0, 1, 2])                           # triangle
+
+    # Set boundary conditions
+    fault.setBcType("dip",    "free")    # allow slip
+    fault.setBcType("strike", "free")
+    fault.setBcType("normal", "fixed")   # no opening
+
+    # Apply remote stress
+    remote = pyarch3.UserRemote(
+        lambda x, y, z: [0, 0, 0, 0, 0, -2200*9.81*abs(z)]
+    )
+    model.addRemote(remote)
+
+    # Solve
+    solver = pyarch3.SeidelSolver(model)
+    solver.setEps(1e-6)
+    solver.setMaxIter(100)
+    solver.run()
+
+    # Post-process
+    post = pyarch3.Postprocess(model)
+    stress = post.stressAt((500, 250, -500))
+    print("Stress:", stress)

@@ -1,0 +1,12 @@
+.. _forward:
+
+Forward (deprecated)
+====================
+
+.. deprecated:: 1.0.0
+
+    The ``Forward`` class has been replaced by individual solver classes.
+    See :ref:`solvers` for the current API.
+
+    - ``Forward`` with Seidel solver -> :ref:`seidelsolver`
+    - ``Forward`` with parallel solver -> :ref:`parallelsolver`

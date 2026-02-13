@@ -1,0 +1,21 @@
+API Reference
+=============
+
+This section documents all classes and methods exposed by the ``pyarch3`` Python module.
+
+.. toctree::
+   :maxdepth: 2
+
+   types
+   model
+   surface
+   remote
+   remote-stress
+   solvers
+   postprocess
+   inequalities
+   temperature
+   burger_filter
+   interpolation
+   forward
+   anderson-remote

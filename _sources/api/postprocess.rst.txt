@@ -1,0 +1,121 @@
+.. _postprocess:
+
+Postprocess
+===========
+
+.. py:class:: Postprocess(model: Model)
+
+    Computes displacement, strain, and stress fields at arbitrary observation
+    points after the solver has run.
+
+    The BEM solver only computes values **on the discontinuity surfaces** (slip
+    and traction on each triangle). Post-processing re-evaluates the analytical
+    influence of every triangle's Burger's vector at each observation point to
+    produce the full elastic field.
+
+    .. image:: ../media/figure_stresses.jpg
+       :width: 500px
+       :align: center
+
+    Setup
+    -----
+
+    .. py:method:: Postprocess(model: Model)
+
+        Create a post-processor from a solved model.
+
+    .. py:method:: setNbCores(n: int) -> None
+
+        Set the number of CPU cores for parallel evaluation.
+
+    .. py:method:: setDelta(d: float) -> None
+
+        Set the finite-difference delta for numerical derivatives (default ``1e-7``).
+
+    Compute at a single point
+    -------------------------
+
+    .. py:method:: displAt(p: tuple[float, float, float]) -> tuple
+
+        Displacement vector ``(Ux, Uy, Uz)`` at point ``p``.
+
+    .. py:method:: strainAt(p: tuple[float, float, float]) -> tuple
+
+        Strain tensor ``(Exx, Exy, Exz, Eyy, Eyz, Ezz)`` at point ``p``.
+
+    .. py:method:: stressAt(p: tuple[float, float, float]) -> tuple
+
+        Stress tensor ``(Sxx, Sxy, Sxz, Syy, Syz, Szz)`` at point ``p``.
+
+    Compute at many points (vectorized)
+    ------------------------------------
+
+    These methods accept a flat array of positions ``[x,y,z, x,y,z, ...]``
+    and return a flat array of results.
+
+    .. py:method:: displ(positions: list[float]) -> list[float]
+
+        Displacement vectors: ``[Ux,Uy,Uz, Ux,Uy,Uz, ...]``.
+
+    .. py:method:: strain(positions: list[float]) -> list[float]
+
+        Strain tensors: ``[Exx,Exy,Exz,Eyy,Eyz,Ezz, ...]``.
+
+    .. py:method:: stress(positions: list[float]) -> list[float]
+
+        Stress tensors: ``[Sxx,Sxy,Sxz,Syy,Syz,Szz, ...]``.
+
+    Burger's vectors on surfaces
+    ----------------------------
+
+    .. py:method:: burgers(local: bool = True, atTriangles: bool = True) -> list[float]
+
+        Get Burger's vectors for **all** surfaces as a single flat array.
+
+    .. py:method:: burgersFor(surface: Surface, local: bool = True, atTriangles: bool = True) -> list[float]
+
+        Get Burger's vectors for a **specific** surface.
+
+    .. py:method:: burgersPlus(local: bool = True, atTriangles: bool = True) -> list[float]
+
+        Displacement on the positive side of all surfaces.
+
+    .. py:method:: burgersMinus(local: bool = True, atTriangles: bool = True) -> list[float]
+
+        Displacement on the negative side of all surfaces.
+
+    .. py:method:: residualTractions() -> list[float]
+
+        Get residual tractions (quality check: how well the BCs are satisfied).
+
+    Messaging
+    ---------
+
+    .. py:method:: onMessage(fct: MessageFunctor) -> None
+    .. py:method:: onWarning(fct: WarningFunctor) -> None
+    .. py:method:: onError(fct: ErrorFunctor) -> None
+    .. py:method:: onProgress(fct: ProgressFunctor) -> None
+    .. py:method:: onEnd(fct: EndFunctor) -> None
+    .. py:method:: stopRequested(fct: StopRequested) -> None
+
+    Usage
+    -----
+
+    .. code-block:: python
+
+        import pyarch3
+
+        post = pyarch3.Postprocess(model)
+        post.setNbCores(4)
+
+        # Single point
+        u = post.displAt((100, 200, -500))
+        s = post.stressAt((100, 200, -500))
+
+        # Grid of observation points (flat array)
+        grid_positions = [0,0,0, 100,0,0, 200,0,0, ...]
+        U = post.displ(grid_positions)     # [Ux,Uy,Uz, ...]
+        S = post.stress(grid_positions)    # [Sxx,Sxy,Sxz,Syy,Syz,Szz, ...]
+
+        # Burger's vectors on a specific fault
+        b = post.burgersFor(fault, local=True, atTriangles=False)

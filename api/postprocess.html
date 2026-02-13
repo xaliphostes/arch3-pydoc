@@ -1,0 +1,487 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postprocess &mdash; PyArch3 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Inequalities" href="inequalities.html" />
+    <link rel="prev" title="Solvers" href="solvers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PyArch3
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#key-features">Key features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro.html#quick-start">Quick start</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../convention.html">Convention</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#okada-vs-poly3d">Okada vs Poly3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#engineer-vs-geologist">Engineer vs geologist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../convention.html#local-vs-global">Local vs global</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../terminology.html">Terminology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../important.html">Important Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="types.html">Types in Arch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="types.html#coordinate">Coordinate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#indices">Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#stresstensor-as-a-flat-array">StressTensor (as a flat array)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#coordinatefunctor">CoordinateFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#stressfunctor">StressFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#vector">Vector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#progressfunctor">ProgressFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#messagefunctor">MessageFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#warningfunctor">WarningFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#errorfunctor">ErrorFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#endfunctor">EndFunctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#stoprequested">StopRequested</a></li>
+<li class="toctree-l3"><a class="reference internal" href="types.html#contraintfunctor">ContraintFunctor</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.html#Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.Model"><code class="docutils literal notranslate"><span class="pre">Model.Model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.setHalfSpace"><code class="docutils literal notranslate"><span class="pre">Model.setHalfSpace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.halfSpace"><code class="docutils literal notranslate"><span class="pre">Model.halfSpace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.nbDof"><code class="docutils literal notranslate"><span class="pre">Model.nbDof()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.bounds"><code class="docutils literal notranslate"><span class="pre">Model.bounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.addRemote"><code class="docutils literal notranslate"><span class="pre">Model.addRemote()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.setMaterial"><code class="docutils literal notranslate"><span class="pre">Model.setMaterial()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.setThermalExpansion"><code class="docutils literal notranslate"><span class="pre">Model.setThermalExpansion()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.setTemperatureField"><code class="docutils literal notranslate"><span class="pre">Model.setTemperatureField()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html#Model.setConventionFilter"><code class="docutils literal notranslate"><span class="pre">Model.setConventionFilter()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="surface.html">Surface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="surface.html#Surface"><code class="docutils literal notranslate"><span class="pre">Surface</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.Surface"><code class="docutils literal notranslate"><span class="pre">Surface.Surface()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.positions"><code class="docutils literal notranslate"><span class="pre">Surface.positions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.indices"><code class="docutils literal notranslate"><span class="pre">Surface.indices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.nbTriangles"><code class="docutils literal notranslate"><span class="pre">Surface.nbTriangles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.nbVertices"><code class="docutils literal notranslate"><span class="pre">Surface.nbVertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.setBcType"><code class="docutils literal notranslate"><span class="pre">Surface.setBcType()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.setBcValue"><code class="docutils literal notranslate"><span class="pre">Surface.setBcValue()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.setBcValues"><code class="docutils literal notranslate"><span class="pre">Surface.setBcValues()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.addTic"><code class="docutils literal notranslate"><span class="pre">Surface.addTic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.addDic"><code class="docutils literal notranslate"><span class="pre">Surface.addDic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.displ"><code class="docutils literal notranslate"><span class="pre">Surface.displ()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.displPlus"><code class="docutils literal notranslate"><span class="pre">Surface.displPlus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="surface.html#Surface.displMinus"><code class="docutils literal notranslate"><span class="pre">Surface.displMinus()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="remote.html">UserRemote</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="remote.html#UserRemote"><code class="docutils literal notranslate"><span class="pre">UserRemote</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="remote-stress.html">RemoteStress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="remote-stress.html#RemoteStress"><code class="docutils literal notranslate"><span class="pre">RemoteStress</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.RemoteStress"><code class="docutils literal notranslate"><span class="pre">RemoteStress.RemoteStress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.seth"><code class="docutils literal notranslate"><span class="pre">RemoteStress.seth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.setH"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setH()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.setv"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.setTheta"><code class="docutils literal notranslate"><span class="pre">RemoteStress.setTheta()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="remote-stress.html#RemoteStress.traction"><code class="docutils literal notranslate"><span class="pre">RemoteStress.traction()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Solvers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#setEps"><code class="docutils literal notranslate"><span class="pre">setEps()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#setMaxIter"><code class="docutils literal notranslate"><span class="pre">setMaxIter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#onMessage"><code class="docutils literal notranslate"><span class="pre">onMessage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#onWarning"><code class="docutils literal notranslate"><span class="pre">onWarning()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#onError"><code class="docutils literal notranslate"><span class="pre">onError()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#onProgress"><code class="docutils literal notranslate"><span class="pre">onProgress()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#onEnd"><code class="docutils literal notranslate"><span class="pre">onEnd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#stopRequested"><code class="docutils literal notranslate"><span class="pre">stopRequested()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#seidelsolver">SeidelSolver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="solvers.html#SeidelSolver"><code class="docutils literal notranslate"><span class="pre">SeidelSolver</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#parallelsolver">ParallelSolver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="solvers.html#ParallelSolver"><code class="docutils literal notranslate"><span class="pre">ParallelSolver</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="solvers.html#solver-comparison">Solver Comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Postprocess</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Postprocess"><code class="docutils literal notranslate"><span class="pre">Postprocess</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.Postprocess"><code class="docutils literal notranslate"><span class="pre">Postprocess.Postprocess()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.setNbCores"><code class="docutils literal notranslate"><span class="pre">Postprocess.setNbCores()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.setDelta"><code class="docutils literal notranslate"><span class="pre">Postprocess.setDelta()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.displAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.displAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.strainAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.strainAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.stressAt"><code class="docutils literal notranslate"><span class="pre">Postprocess.stressAt()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.displ"><code class="docutils literal notranslate"><span class="pre">Postprocess.displ()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.strain"><code class="docutils literal notranslate"><span class="pre">Postprocess.strain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.stress"><code class="docutils literal notranslate"><span class="pre">Postprocess.stress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.burgers"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.burgersFor"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersFor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.burgersPlus"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersPlus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.burgersMinus"><code class="docutils literal notranslate"><span class="pre">Postprocess.burgersMinus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.residualTractions"><code class="docutils literal notranslate"><span class="pre">Postprocess.residualTractions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.onMessage"><code class="docutils literal notranslate"><span class="pre">Postprocess.onMessage()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.onWarning"><code class="docutils literal notranslate"><span class="pre">Postprocess.onWarning()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.onError"><code class="docutils literal notranslate"><span class="pre">Postprocess.onError()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.onProgress"><code class="docutils literal notranslate"><span class="pre">Postprocess.onProgress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.onEnd"><code class="docutils literal notranslate"><span class="pre">Postprocess.onEnd()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Postprocess.stopRequested"><code class="docutils literal notranslate"><span class="pre">Postprocess.stopRequested()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="inequalities.html">Inequalities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="inequalities.html#coulomb">Coulomb</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="inequalities.html#Coulomb"><code class="docutils literal notranslate"><span class="pre">Coulomb</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="inequalities.html#usertic">UserTic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="inequalities.html#UserTic"><code class="docutils literal notranslate"><span class="pre">UserTic</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="inequalities.html#userdic">UserDic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="inequalities.html#UserDic"><code class="docutils literal notranslate"><span class="pre">UserDic</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="temperature.html">TemperatureField</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="temperature.html#TemperatureField"><code class="docutils literal notranslate"><span class="pre">TemperatureField</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.TemperatureField"><code class="docutils literal notranslate"><span class="pre">TemperatureField.TemperatureField()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.setConstant"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setConstant()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.setFunction"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setFunction()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.setReferenceTemperature"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setReferenceTemperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.setActive"><code class="docutils literal notranslate"><span class="pre">TemperatureField.setActive()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.isActive"><code class="docutils literal notranslate"><span class="pre">TemperatureField.isActive()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.getTemperature"><code class="docutils literal notranslate"><span class="pre">TemperatureField.getTemperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="temperature.html#TemperatureField.getTemperatureGradient"><code class="docutils literal notranslate"><span class="pre">TemperatureField.getTemperatureGradient()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="burger_filter.html">BurgerFilter</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="burger_filter.html#BurgerFilter"><code class="docutils literal notranslate"><span class="pre">BurgerFilter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="burger_filter.html#BurgerFilter.setAxisOrder"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setAxisOrder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="burger_filter.html#BurgerFilter.setAxisRevert"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setAxisRevert()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="burger_filter.html#BurgerFilter.apply"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="burger_filter.html#BurgerFilter.setupOkada"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setupOkada()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="burger_filter.html#BurgerFilter.setupPoly3D"><code class="docutils literal notranslate"><span class="pre">BurgerFilter.setupPoly3D()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interpolation.html">Interpolation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interpolation.html#Interpolation"><code class="docutils literal notranslate"><span class="pre">Interpolation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="interpolation.html#Interpolation.Interpolation"><code class="docutils literal notranslate"><span class="pre">Interpolation.Interpolation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="interpolation.html#Interpolation.fromVerticesToTriangles"><code class="docutils literal notranslate"><span class="pre">Interpolation.fromVerticesToTriangles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="interpolation.html#Interpolation.fromTrianglesToVertices"><code class="docutils literal notranslate"><span class="pre">Interpolation.fromTrianglesToVertices()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="forward.html">Forward (deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anderson-remote.html">AndersonianRemote (deprecated)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/example-forward.html">Forward Modeling with Thermal Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#imports">Imports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#model-setup">Model setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#fault-surface">Fault surface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#remote-stress">Remote stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#temperature-field">Temperature field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#solve">Solve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-forward.html#post-process">Post-process</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/example-superposition.html">Superposition for Stress Inversion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-superposition.html#concept">Concept</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-superposition.html#usage">Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-superposition.html#json-configuration">JSON configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/example-superposition.html#simulation-layout">Simulation layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PyArch3</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Postprocess</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/postprocess.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="postprocess">
+<span id="id1"></span><h1>Postprocess<a class="headerlink" href="#postprocess" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="Postprocess">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Postprocess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model.html#Model" title="Model"><span class="pre">Model</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Postprocess" title="Link to this definition"></a></dt>
+<dd><p>Computes displacement, strain, and stress fields at arbitrary observation
+points after the solver has run.</p>
+<p>The BEM solver only computes values <strong>on the discontinuity surfaces</strong> (slip
+and traction on each triangle). Post-processing re-evaluates the analytical
+influence of every triangle’s Burger’s vector at each observation point to
+produce the full elastic field.</p>
+<a class="reference internal image-reference" href="../_images/figure_stresses.jpg"><img alt="../_images/figure_stresses.jpg" class="align-center" src="../_images/figure_stresses.jpg" style="width: 500px;" />
+</a>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.Postprocess">
+<span class="sig-name descname"><span class="pre">Postprocess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model.html#Model" title="Model"><span class="pre">Model</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Postprocess.Postprocess" title="Link to this definition"></a></dt>
+<dd><p>Create a post-processor from a solved model.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.setNbCores">
+<span class="sig-name descname"><span class="pre">setNbCores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.setNbCores" title="Link to this definition"></a></dt>
+<dd><p>Set the number of CPU cores for parallel evaluation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.setDelta">
+<span class="sig-name descname"><span class="pre">setDelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.setDelta" title="Link to this definition"></a></dt>
+<dd><p>Set the finite-difference delta for numerical derivatives (default <code class="docutils literal notranslate"><span class="pre">1e-7</span></code>).</p>
+</dd></dl>
+
+</section>
+<section id="compute-at-a-single-point">
+<h2>Compute at a single point<a class="headerlink" href="#compute-at-a-single-point" title="Link to this heading"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.displAt">
+<span class="sig-name descname"><span class="pre">displAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a></span></span><a class="headerlink" href="#Postprocess.displAt" title="Link to this definition"></a></dt>
+<dd><p>Displacement vector <code class="docutils literal notranslate"><span class="pre">(Ux,</span> <span class="pre">Uy,</span> <span class="pre">Uz)</span></code> at point <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.strainAt">
+<span class="sig-name descname"><span class="pre">strainAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a></span></span><a class="headerlink" href="#Postprocess.strainAt" title="Link to this definition"></a></dt>
+<dd><p>Strain tensor <code class="docutils literal notranslate"><span class="pre">(Exx,</span> <span class="pre">Exy,</span> <span class="pre">Exz,</span> <span class="pre">Eyy,</span> <span class="pre">Eyz,</span> <span class="pre">Ezz)</span></code> at point <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.stressAt">
+<span class="sig-name descname"><span class="pre">stressAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><span class="pre">tuple</span></a></span></span><a class="headerlink" href="#Postprocess.stressAt" title="Link to this definition"></a></dt>
+<dd><p>Stress tensor <code class="docutils literal notranslate"><span class="pre">(Sxx,</span> <span class="pre">Sxy,</span> <span class="pre">Sxz,</span> <span class="pre">Syy,</span> <span class="pre">Syz,</span> <span class="pre">Szz)</span></code> at point <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="compute-at-many-points-vectorized">
+<h2>Compute at many points (vectorized)<a class="headerlink" href="#compute-at-many-points-vectorized" title="Link to this heading"></a></h2>
+<p>These methods accept a flat array of positions <code class="docutils literal notranslate"><span class="pre">[x,y,z,</span> <span class="pre">x,y,z,</span> <span class="pre">...]</span></code>
+and return a flat array of results.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.displ">
+<span class="sig-name descname"><span class="pre">displ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.displ" title="Link to this definition"></a></dt>
+<dd><p>Displacement vectors: <code class="docutils literal notranslate"><span class="pre">[Ux,Uy,Uz,</span> <span class="pre">Ux,Uy,Uz,</span> <span class="pre">...]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.strain">
+<span class="sig-name descname"><span class="pre">strain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.strain" title="Link to this definition"></a></dt>
+<dd><p>Strain tensors: <code class="docutils literal notranslate"><span class="pre">[Exx,Exy,Exz,Eyy,Eyz,Ezz,</span> <span class="pre">...]</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.stress">
+<span class="sig-name descname"><span class="pre">stress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.stress" title="Link to this definition"></a></dt>
+<dd><p>Stress tensors: <code class="docutils literal notranslate"><span class="pre">[Sxx,Sxy,Sxz,Syy,Syz,Szz,</span> <span class="pre">...]</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="burger-s-vectors-on-surfaces">
+<h2>Burger’s vectors on surfaces<a class="headerlink" href="#burger-s-vectors-on-surfaces" title="Link to this heading"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.burgers">
+<span class="sig-name descname"><span class="pre">burgers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atTriangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.burgers" title="Link to this definition"></a></dt>
+<dd><p>Get Burger’s vectors for <strong>all</strong> surfaces as a single flat array.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.burgersFor">
+<span class="sig-name descname"><span class="pre">burgersFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="surface.html#Surface" title="Surface"><span class="pre">Surface</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atTriangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.burgersFor" title="Link to this definition"></a></dt>
+<dd><p>Get Burger’s vectors for a <strong>specific</strong> surface.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.burgersPlus">
+<span class="sig-name descname"><span class="pre">burgersPlus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atTriangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.burgersPlus" title="Link to this definition"></a></dt>
+<dd><p>Displacement on the positive side of all surfaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.burgersMinus">
+<span class="sig-name descname"><span class="pre">burgersMinus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atTriangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.burgersMinus" title="Link to this definition"></a></dt>
+<dd><p>Displacement on the negative side of all surfaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.residualTractions">
+<span class="sig-name descname"><span class="pre">residualTractions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#Postprocess.residualTractions" title="Link to this definition"></a></dt>
+<dd><p>Get residual tractions (quality check: how well the BCs are satisfied).</p>
+</dd></dl>
+
+</section>
+<section id="messaging">
+<h2>Messaging<a class="headerlink" href="#messaging" title="Link to this heading"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MessageFunctor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.onMessage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.onWarning">
+<span class="sig-name descname"><span class="pre">onWarning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WarningFunctor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.onWarning" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.onError">
+<span class="sig-name descname"><span class="pre">onError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ErrorFunctor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.onError" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.onProgress">
+<span class="sig-name descname"><span class="pre">onProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ProgressFunctor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.onProgress" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.onEnd">
+<span class="sig-name descname"><span class="pre">onEnd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EndFunctor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.onEnd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Postprocess.stopRequested">
+<span class="sig-name descname"><span class="pre">stopRequested</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">StopRequested</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#Postprocess.stopRequested" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarch3</span>
+
+<span class="n">post</span> <span class="o">=</span> <span class="n">pyarch3</span><span class="o">.</span><span class="n">Postprocess</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">post</span><span class="o">.</span><span class="n">setNbCores</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="c1"># Single point</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">displAt</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="o">-</span><span class="mi">500</span><span class="p">))</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">stressAt</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="o">-</span><span class="mi">500</span><span class="p">))</span>
+
+<span class="c1"># Grid of observation points (flat array)</span>
+<span class="n">grid_positions</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="n">U</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">displ</span><span class="p">(</span><span class="n">grid_positions</span><span class="p">)</span>     <span class="c1"># [Ux,Uy,Uz, ...]</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">stress</span><span class="p">(</span><span class="n">grid_positions</span><span class="p">)</span>    <span class="c1"># [Sxx,Sxy,Sxz,Syy,Syz,Szz, ...]</span>
+
+<span class="c1"># Burger&#39;s vectors on a specific fault</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">burgersFor</span><span class="p">(</span><span class="n">fault</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">atTriangles</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="solvers.html" class="btn btn-neutral float-left" title="Solvers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="inequalities.html" class="btn btn-neutral float-right" title="Inequalities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024-2026, fmaerten.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
